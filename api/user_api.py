@@ -1,5 +1,6 @@
 from playwright.sync_api import Playwright
 import pytest 
+import time 
 
 class UserAPI:
     def __init__(self, api_context):
@@ -36,5 +37,39 @@ class UserAPI:
         assert api_response.status == 200
         return api_response.json()["data"]
 
-    
-    
+    def notworking_api(self, token):
+        api_response = self.api.get(
+            f"{self.base_url}/invoices",
+            headers={
+                "Authorization": f"Bearer {token}"
+            },
+        )
+        return api_response.status 
+
+    def register_user(self):
+        email = f"adam{int(time.time() * 1000)}@test.com"
+        password = "Playwright_Qa2026#"
+
+        api_response = self.api.post(
+            f"{self.base_url}/users/register",
+            data={
+
+                "first_name": "Adam",
+                "last_name": "Tester",
+                "address": {
+                    "street": "Testovaci 1",
+                    "city": "Praha",
+                    "state": "Praha",
+                    "country": "CZ",
+                    "postal_code": "11000",
+                    },
+                "phone": "123456789",
+                "dob": "2000-01-01",
+                "password": password,
+                "email": email,
+            },
+        )
+        assert api_response.status == 201, (
+            f"Registrace selhala ({api_response.status}): {api_response.text()}"
+        )
+        return email, password 

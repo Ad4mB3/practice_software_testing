@@ -46,8 +46,9 @@ class CheckoutPage(BasePage):
         self.payment_method.select_option(method)
         self.confirm_btn.click()
         expect(self.success_message).to_be_visible()
-        self.confirm_btn.click(delay=200)
-        expect(self.order_confirmation).to_be_visible()
+        self.page.wait_for_timeout(500) 
+        self.confirm_btn.click()
+        expect(self.order_confirmation).to_be_visible(timeout=15000)
 
 
     def first_item_delete(self):

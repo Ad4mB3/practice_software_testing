@@ -12,12 +12,14 @@ def api_token_cretion(playwright: Playwright):
     yield token 
 
     api_context.dispose()
-
-@pytest.fixture 
+    
+@pytest.fixture  
 def logged_in_page(page: Page, playwright: Playwright):
     api_context= playwright.request.new_context()
     login_api = UserAPI(api_context)
-    token = login_api.token_creation("customer@practicesoftwaretesting.com", "welcome01")
+    email, password = login_api.register_user()
+    token = login_api.token_creation(email, password)
+
     page.goto("https://practicesoftwaretesting.com/")
     page.wait_for_load_state("networkidle")
     page.evaluate(f"window.localStorage.setItem('auth-token', '{token}')")
@@ -26,4 +28,6 @@ def logged_in_page(page: Page, playwright: Playwright):
 
     yield page
     api_context.dispose()
-    
+
+
+   

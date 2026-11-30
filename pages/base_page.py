@@ -3,7 +3,7 @@ from playwright.sync_api import Page
 class BasePage:
     def __init__(self, page: Page):
         self.page = page
-        self.cart = page.locator("#navbarSupportedContent > ul > li:nth-child(5) > a")
+        self.cart = page.locator('[data-test="nav-cart"]')
         self.accountbtn = page.locator("#menu")
         self.sign_out_btn = page.locator('[data-test="nav-sign-out"]')
         self.sign_in_btn = page.locator('[data-test="nav-sign-in"]')

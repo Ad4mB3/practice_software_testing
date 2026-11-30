@@ -10,7 +10,7 @@ def test_skip_login(logged_in_page: Page,):
     # This test uses API token to sign you in 
 
     main_page = HomePage(logged_in_page)
-    expect(main_page.uzivatelske_menu).to_contain_text("Jane Doe")
+    expect(main_page.uzivatelske_menu).to_contain_text("Adam Tester")
     print ("Test sucesfully signed you in ")
 
 
@@ -28,7 +28,6 @@ def test_ading_item_to_cart (logged_in_page: Page,):
 
 def test_flow_signin_signout(logged_in_page: Page,):
     # sign in after that sign out
-    
     page = logged_in_page
     signout_page = HomePage(page)
     signout_page.signout()
@@ -110,25 +109,22 @@ def test_api_payment_confirmation(logged_in_page: Page):
     assert invoice_number in invoice_numbers 
 
 
+def test_api_function(page: Page):
+    page.goto("https://practicesoftwaretesting.com/account/invoices")
+    expect(page).to_have_url(re.compile(r".*/auth/login"), timeout=15000) 
 
 
-
+def test_unauthorized_api_access(playwright: Playwright):
+    api_context = playwright.request.new_context()
+    api_page = UserAPI(api_context)
+    status = api_page.notworking_api(
+        token = "1010",
+    )
     
 
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
+    assert status == 401, (
+        f"Wrong api status it is {status}"
+    )
 
     
 
