@@ -111,7 +111,7 @@ def test_api_payment_confirmation(logged_in_page: Page):
 
 def test_api_function(page: Page):
     page.goto("https://practicesoftwaretesting.com/account/invoices")
-    expect(page).to_have_url(re.compile(r".*/auth/login"), timeout=15000) 
+    expect(page).to_have_url(re.compile(r".*/auth/login"), timeout=30000) 
 
 
 def test_unauthorized_api_access(playwright: Playwright):

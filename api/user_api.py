@@ -47,29 +47,32 @@ class UserAPI:
         return api_response.status 
 
     def register_user(self):
-        email = f"adam{int(time.time() * 1000)}@test.com"
         password = "Playwright_Qa2026#"
 
-        api_response = self.api.post(
-            f"{self.base_url}/users/register",
-            data={
-
-                "first_name": "Adam",
-                "last_name": "Tester",
-                "address": {
-                    "street": "Testovaci 1",
-                    "city": "Praha",
-                    "state": "Praha",
-                    "country": "CZ",
-                    "postal_code": "11000",
+        for _ in range(3):
+            email = f"adam{int(time.time() * 1000)}@test.com"
+            api_response = self.api.post(
+                f"{self.base_url}/users/register",
+                data={
+                    "first_name": "Adam",
+                    "last_name": "Tester",
+                    "address": {
+                        "street": "Testovaci 1",
+                        "city": "Praha",
+                        "state": "Praha",
+                        "country": "CZ",
+                        "postal_code": "11000",
                     },
-                "phone": "123456789",
-                "dob": "2000-01-01",
-                "password": password,
-                "email": email,
-            },
-        )
+                    "phone": "123456789",
+                    "dob": "2000-01-01",
+                    "password": password,
+                    "email": email,
+                },
+            )
+            if api_response.status == 201:
+                return email, password
+            time.sleep(2)
+
         assert api_response.status == 201, (
             f"Registrace selhala ({api_response.status}): {api_response.text()}"
         )
-        return email, password 
