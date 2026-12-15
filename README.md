@@ -1,6 +1,5 @@
 # Practice Software Testing – Hybrid Automation Framework
 
-![Playwright Tests](https://github.com/Ad4mB3/practice_software_testing/actions/workflows/tests.yml/badge.svg)
 
 Automated E2E, API, and security test suite built with **Python**, **Playwright**, and **Pytest** using the **Page Object Model (POM)** pattern.
 
