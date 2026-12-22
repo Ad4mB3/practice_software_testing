@@ -1,11 +1,12 @@
 from playwright.sync_api import Playwright
 import pytest 
 import time 
+from config import BASE_URL, API_URL 
 
 class UserAPI:
     def __init__(self, api_context):
         self.api = api_context
-        self.base_url = "https://api.practicesoftwaretesting.com"
+        self.base_url = API_URL
 
     def token_creation(self, email, password):
         api_response = self.api.post(

@@ -5,12 +5,13 @@ from pages.checkout_page import CheckoutPage
 from pages.product_page import ProductPage
 from pages.base_page import BasePage
 import re
+from config import BASE_URL
 
 def test_skip_login(logged_in_page: Page,):
     # This test uses API token to sign you in 
 
     main_page = HomePage(logged_in_page)
-    expect(main_page.uzivatelske_menu).to_contain_text("Adam Tester")
+    expect(main_page.user_menu).to_contain_text("Adam Tester")
     print ("Test sucesfully signed you in ")
 
 
@@ -110,7 +111,7 @@ def test_api_payment_confirmation(logged_in_page: Page):
 
 
 def test_api_function(page: Page):
-    page.goto("https://practicesoftwaretesting.com/account/invoices")
+    page.goto(f"{BASE_URL}/account/invoices")
     expect(page).to_have_url(re.compile(r".*/auth/login"), timeout=30000) 
 
 
