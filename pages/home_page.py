@@ -9,7 +9,7 @@ class HomePage(BasePage):
         available_products = page.locator("a.card").filter(has_not_text="Out of stock")
         self.first_product = available_products.first
         self.second_product = available_products.nth(1)
-        self.uzivatelske_menu = page.locator('[data-test="nav-menu"]')
+        self.user_menu = page.locator('[data-test="nav-menu"]')
 
     def select_first_product(self):
         self.first_product.wait_for(state="visible")
