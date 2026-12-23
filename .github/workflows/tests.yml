@@ -28,13 +28,14 @@ jobs:
 
       - name: Install Playwright Chromium
         run: playwright install --with-deps chromium
-
+        
       - name: Start the shop
         run: |
           git clone --depth 1 https://github.com/testsmith-io/practice-software-testing ../shop
           cd ../shop
           docker compose up -d
           docker compose wait composer
+          docker compose exec -T -u root laravel-api chmod -R 777 storage bootstrap/cache
           timeout 300 bash -c 'until docker compose exec -T laravel-api php artisan migrate:fresh --seed --force; do sleep 10; done'
           timeout 600 bash -c 'until curl -sf http://localhost:4200 >/dev/null; do sleep 10; done'
 
@@ -59,4 +60,3 @@ jobs:
           docker compose exec -T laravel-api sh -c "grep ERROR storage/logs/laravel.log | head -n 5 | cut -c1-600" || true
           docker compose logs --tail=40 laravel-api web
 
-          
