@@ -51,3 +51,12 @@ jobs:
           name: playwright-traces
           path: test-results/
           if-no-files-found: ignore
+
+      - name: Show shop errors on failure
+        if: failure()
+        run: |
+          cd ../shop
+          docker compose exec -T laravel-api sh -c "grep ERROR storage/logs/laravel.log | head -n 5 | cut -c1-600" || true
+          docker compose logs --tail=40 laravel-api web
+
+          
