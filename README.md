@@ -1,19 +1,24 @@
 # Practice Software Testing – Hybrid Automation Framework
 
+![Playwright Tests](https://github.com/Ad4mB3/practice_software_testing/actions/workflows/tests.yml/badge.svg)
 
-Automated E2E, API, and security test suite built with **Python**, **Playwright**, and **Pytest** using the **Page Object Model (POM)** pattern.
+Automated UI, API and database test suite built with **Python**, **Playwright** and **Pytest** using the **Page Object Model (POM)** pattern.
 
 ## Key Features
-- **Hybrid Authentication & Data Isolation:** Dynamically registers a fresh user via REST API (`POST /users/register`) and injects the JWT auth token directly into browser `localStorage` before UI tests.
-- **Classic Page Object Model:** Clean separation of locators and page actions (`BasePage`, `HomePage`, `ProductPage`, `CheckoutPage`, `LoginPage`).
-- **Backend Validation:** Verifies order persistence directly against the `/invoices` API endpoint.
-- **Security Testing:** Validates unauthorized UI route protection and API `401` responses for missing/invalid tokens.
-- **CI/CD:** Automated execution on every push via GitHub Actions with failure trace artifacts.
+- **Hybrid authentication and data isolation:** UI tests register a fresh user through the REST API and inject the JWT token into browser `localStorage`.
+- **Page Object Model:** locators and page actions are separated into `BasePage`, `HomePage`, `ProductPage` and `CheckoutPage`.
+- **Backend validation:** checks orders through the `/invoices` API and registered users directly in MariaDB.
+- **Security checks:** verifies that guests are redirected from a protected page and that an invalid token gets a `401`.
+- **CI/CD:** GitHub Actions runs the tests on every push to `main` and saves traces on failure.
+## How CI works
+GitHub Actions starts a local copy of the Toolshop app with Docker, seeds its database and runs the UI, API and database tests against it.
 
-## Setup & Run
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-playwright install chromium
-pytest -v
+## Run locally
+1. Start [the app](https://github.com/testsmith-io/practice-software-testing) with `docker compose up -d` and seed it: `docker compose exec laravel-api php artisan migrate:fresh --seed`
+2. In this project: `pip install -r requirements.txt` and `playwright install chromium`
+3. Set the addresses (PowerShell):
+   ```
+   $env:BASE_URL="http://localhost:4200"
+   $env:API_URL="http://localhost:8091"
+   ```
+4. Run `pytest -v`
