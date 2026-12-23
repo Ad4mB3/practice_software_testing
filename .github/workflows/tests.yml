@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    timeout-minutes: 15
+    timeout-minutes: 30
     runs-on: ubuntu-latest
 
     steps:
@@ -29,7 +29,19 @@ jobs:
       - name: Install Playwright Chromium
         run: playwright install --with-deps chromium
 
+      - name: Start the shop
+        run: |
+          git clone --depth 1 https://github.com/testsmith-io/practice-software-testing ../shop
+          cd ../shop
+          docker compose up -d
+          docker compose wait composer
+          timeout 300 bash -c 'until docker compose exec -T laravel-api php artisan migrate:fresh --seed --force; do sleep 10; done'
+          timeout 600 bash -c 'until curl -sf http://localhost:4200 >/dev/null; do sleep 10; done'
+
       - name: Run Pytest suite
+        env:
+          BASE_URL: http://localhost:4200
+          API_URL: http://localhost:8091
         run: pytest -v --tracing retain-on-failure
 
       - name: Upload Playwright traces on failure
