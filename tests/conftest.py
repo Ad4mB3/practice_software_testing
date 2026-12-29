@@ -21,4 +21,3 @@ def logged_in_page(page: Page, playwright: Playwright):
     api_context.dispose()
 
 
-   

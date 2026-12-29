@@ -37,6 +37,9 @@ def test_user_registration_persists_in_database(playwright: Playwright):
         assert user_in_db["first_name"] == "Adam"
         assert user_in_db["last_name"] == "Tester"
         assert user_in_db["email"] == email
+        assert user_in_db["password"] != "Playwright_Qa2026#"
+        assert user_in_db["phone"] == "123456789"
+
 
     finally:
         db.close()

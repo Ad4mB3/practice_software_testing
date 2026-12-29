@@ -127,6 +127,19 @@ def test_unauthorized_api_access(playwright: Playwright):
         f"Wrong api status it is {status}"
     )
 
-    
+def test_search_logic(page: Page):
+    page.goto(BASE_URL)
+    search_page = HomePage(page)
+    search_page.searching_product("pliers")
+
+    expect(search_page.search_done).to_be_visible()
+    expect(search_page.product_names.first).to_be_visible()
+
+    for name in search_page.product_names.all_inner_texts():
+        assert "pliers" in name.lower(), f"Unexpected product: {name}"
+
+
+
+
 
 
