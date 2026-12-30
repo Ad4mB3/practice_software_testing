@@ -10,6 +10,10 @@ Automated UI, API and database test suite built with **Python**, **Playwright** 
 - **Backend validation:** checks orders through the `/invoices` API and registered users directly in MariaDB.
 - **Security checks:** verifies that guests are redirected from a protected page and that an invalid token gets a `401`.
 - **CI/CD:** GitHub Actions runs the tests on every push to `main` and saves traces on failure.
+
+## Test Cases
+See [TEST_CASES.md](TEST_CASES.md) for the list of test scenarios.
+
 ## How CI works
 GitHub Actions starts a local copy of the Toolshop app with Docker, seeds its database and runs the UI, API and database tests against it.
 

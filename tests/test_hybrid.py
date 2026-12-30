@@ -138,6 +138,13 @@ def test_search_logic(page: Page):
     for name in search_page.product_names.all_inner_texts():
         assert "pliers" in name.lower(), f"Unexpected product: {name}"
 
+def test_search_no_results(page: Page):
+    page.goto(BASE_URL)
+    search_page = HomePage(page)
+    search_page.searching_product("xyzabc123")
+
+    expect(page.locator('[data-test="no-results"]')).to_be_visible()
+    expect(search_page.product_names).to_have_count(0)
 
 
 
