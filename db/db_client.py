@@ -14,7 +14,7 @@ class DatabaseClient:
 
     def get_user_by_email(self, email: str) -> dict | None:
         cursor = self.connection.cursor(dictionary=True)
-        query = "SELECT id, first_name, last_name, email FROM users WHERE email = %s"
+        query = "SELECT id, first_name, last_name, email, password FROM users WHERE email = %s"
         cursor.execute(query, (email,))
         result = cursor.fetchone()
         cursor.close()
