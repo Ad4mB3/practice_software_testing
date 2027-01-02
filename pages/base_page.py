@@ -1,5 +1,6 @@
 from playwright.sync_api import Page
 
+
 class BasePage:
     def __init__(self, page: Page):
         self.page = page
@@ -10,11 +11,6 @@ class BasePage:
         self.home_link = page.locator('[data-test="nav-home"]') 
 
     
-
-    def go_to(self, url: str):
-        self.page.goto(url)
-        self.page.wait_for_load_state("networkidle")
-
 
     def signout(self):
         self.accountbtn.click()

@@ -25,4 +25,11 @@ GitHub Actions starts a local copy of the Toolshop app with Docker, seeds its da
    $env:BASE_URL="http://localhost:4200"
    $env:API_URL="http://localhost:8091"
    ```
+   On macOS or Linux:
+   ```bash
+   export BASE_URL="http://localhost:4200"
+   export API_URL="http://localhost:8091"
+   ```
 4. Run `pytest -v`
+
+The database test needs the local Docker app. It is skipped when `API_URL` does not point to `localhost`.

@@ -1,7 +1,7 @@
-from playwright.sync_api import Playwright
-import pytest 
-import time 
-from config import BASE_URL, API_URL 
+import time
+
+from config import API_URL
+
 
 class UserAPI:
     def __init__(self, api_context):
@@ -23,10 +23,7 @@ class UserAPI:
         assert api_response.status == 200,(
             f"Api failed to get a token {api_response.json()}"
         )
-        Token = api_response.json()["access_token"]
-        print (f"Here is your token {Token}")
-
-        return Token 
+        return api_response.json()["access_token"]
 
     def get_invoices(self, token: str):
         api_response = self.api.get(
@@ -38,7 +35,7 @@ class UserAPI:
         assert api_response.status == 200
         return api_response.json()["data"]
 
-    def notworking_api(self, token):
+    def get_invoices_status(self, token):
         api_response = self.api.get(
             f"{self.base_url}/invoices",
             headers={
@@ -75,5 +72,5 @@ class UserAPI:
             time.sleep(2)
 
         assert api_response.status == 201, (
-            f"Registrace selhala ({api_response.status}): {api_response.text()}"
+            f"Registration failed ({api_response.status}): {api_response.text()}"
         )
